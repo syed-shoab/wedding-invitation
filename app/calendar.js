@@ -1,3 +1,4 @@
+import { bride, groom } from './wedding';
 import { calendarDateTime, eventCalendarDetails } from './calendar-event';
 
 function escapeText(text) {
@@ -22,7 +23,7 @@ export function calendarResponse(events) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Aqsa and Faizan//Wedding Celebrations//EN',
+    `PRODID:-//${groom.firstName} and ${bride.firstName}//Wedding Celebrations//EN`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     ...events.flatMap(event => {
