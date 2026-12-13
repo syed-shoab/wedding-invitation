@@ -1,3 +1,4 @@
+import { googleCalendarUrl } from './calendar-event';
 import { EventProp, ClayFlourishes } from './clay-decor';
 import { GuestWishes } from './guest-wishes';
 import { Icon, Rosette } from './icons';
@@ -18,7 +19,7 @@ function CelebrationCard({ event }) {
       </div>
       <div className="event-actions">
         <a className="button button-berry directions" href={event.map} target="_blank" rel="noopener noreferrer" aria-label={`Directions to ${event.venue} (opens in a new tab)`}><Icon name="pin" size={16} /> Directions</a>
-        <a className="button button-lilac event-calendar" href={`${assetPath}/calendar/${event.id}.ics`} download={`${event.id}.ics`} aria-label={`Add ${event.title} to calendar`}><Icon name="calendar" size={16} /> Add to calendar</a>
+        <a className="button button-lilac event-calendar" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" aria-label={`Add ${event.title} to Google Calendar (opens in a new tab)`}><Icon name="calendar" size={16} /> Add to calendar</a>
       </div>
     </li>
   );
@@ -53,7 +54,6 @@ export default function Invitation() {
             <h2 id="celebrations-title">Our celebrations</h2>
           </div>
           <ul className="events-list">{events.map(event => <CelebrationCard event={event} key={event.id} />)}</ul>
-          <a className="button button-light" href={`${assetPath}/wedding.ics`} download="Aqsa-and-Faizan.ics"><Icon name="calendar" size={17} /> Add all events to calendar</a>
         </section>
 
         <section className="blessings story-section" aria-labelledby="invited-title">

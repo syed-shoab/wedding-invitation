@@ -1,4 +1,4 @@
-import { couple } from './wedding';
+import { calendarDateTime, eventCalendarDetails } from './calendar-event';
 
 function escapeText(text) {
   return text.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll(',', '\\,').replaceAll(';', '\\;');
@@ -18,24 +18,27 @@ function foldLine(line) {
 }
 
 export function calendarResponse(events) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const stamp = calendarDateTime(new Date());
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Aqsa and Faizan//Wedding Celebrations//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    ...events.flatMap(event => [
-      'BEGIN:VEVENT',
-      `UID:${event.id}-${event.date}@aqsamahreen510syed-ui.github.io`,
-      `DTSTAMP:${stamp}`,
-      event.timeUtc ? `DTSTART:${event.timeUtc}` : `DTSTART;VALUE=DATE:${event.date.replaceAll('-', '')}`,
-      `SUMMARY:${escapeText(`${event.title} | ${couple}`)}`,
-      `LOCATION:${escapeText(`${event.venue}, ${event.city}`)}`,
-      `DESCRIPTION:${escapeText([event.time, event.note, `Directions: ${event.map}`].filter(Boolean).join('\n'))}`,
-      `URL:${event.map}`,
-      'END:VEVENT',
-    ]),
+    ...events.flatMap(event => {
+      const { title, location, description } = eventCalendarDetails(event);
+      return [
+        'BEGIN:VEVENT',
+        `UID:${event.id}-${event.date}@aqsamahreen510syed-ui.github.io`,
+        `DTSTAMP:${stamp}`,
+        event.timeUtc ? `DTSTART:${calendarDateTime(new Date(event.timeUtc))}` : `DTSTART;VALUE=DATE:${event.date.replaceAll('-', '')}`,
+        `SUMMARY:${escapeText(title)}`,
+        `LOCATION:${escapeText(location)}`,
+        `DESCRIPTION:${escapeText(description)}`,
+        `URL:${event.map}`,
+        'END:VEVENT',
+      ];
+    }),
     'END:VCALENDAR',
   ];
 

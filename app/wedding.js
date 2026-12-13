@@ -32,7 +32,7 @@ export const events = [
     date: '2026-12-23',
     day: 'Wednesday',
     time: '9:00 PM',
-    timeUtc: '20261223T153000Z',
+    timeUtc: '2026-12-23T15:30:00Z',
     venue: 'Swagat Convention',
     city: 'Mallapur, Hyderabad',
     map: 'https://maps.app.goo.gl/gZxa1fYVApfy6jfX6',

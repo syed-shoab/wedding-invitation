@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { googleCalendarUrl } from './calendar-event';
 import { Icon, Rosette } from './icons';
 import { assetPath, couple, nikah, nikahDayStart } from './wedding';
 
@@ -50,7 +51,7 @@ export function Countdown() {
         )}
       </div>
       <img className="clock-art" src={`${assetPath}/clay-countdown.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" />
-      <a className="button button-berry" href={`${assetPath}/calendar/nikah.ics`} download="Nikah-Ceremony.ics"><Icon name="calendar" size={18} /> Save the Nikah date</a>
+      <a className="button button-berry" href={googleCalendarUrl(nikah)} target="_blank" rel="noopener noreferrer" aria-label="Save the Nikah date in Google Calendar (opens in a new tab)"><Icon name="calendar" size={18} /> Save the Nikah date</a>
     </section>
   );
 }
