@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { Icon, Rosette, Sparkle } from './icons';
+import { bride, groom } from './wedding';
 
 const petalCount = 38;
 
@@ -12,7 +13,7 @@ function Envelope() {
       <div className="envelope-back" />
       <div className="envelope-letter" data-letter>
         <Rosette size={26} />
-        <span>Aqsa <i>&amp;</i> Faizan</span>
+        <span>{groom.firstName} <i>&amp;</i> {bride.firstName}</span>
         <small>21 December 2026</small>
       </div>
       <svg className="envelope-front" viewBox="0 0 480 296" preserveAspectRatio="none">
@@ -151,7 +152,7 @@ export function InvitationEntrance() {
         <div className="intro-inner">
           <div className="intro-heading">
             <p className="intro-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-            <h2 id="intro-title" tabIndex={-1}>Aqsa <i>&amp;</i> Faizan</h2>
+            <h2 id="intro-title" tabIndex={-1}>{groom.firstName} <i>&amp;</i> {bride.firstName}</h2>
             <p className="intro-date"><Sparkle size={8} /> 21 December 2026 <Sparkle size={8} /></p>
           </div>
           <button type="button" className="intro-open" onClick={openInvitation}>

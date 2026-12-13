@@ -1,10 +1,10 @@
-# Aqsa & Faizan’s Nikah invitation
+# Faizan & Aqsa’s Nikah invitation
 
 Run `npm install`, then `npm run dev`. Open [the local invitation](http://localhost:3000).
 
 `npm run build` exports the site to `out/` for static hosting.
 
-The [original invitation](https://aqsamahreen510syed-ui.github.io/AqsaFaizan/?v) supplies the schedule, venues, and maps. The countdown targets the start of the Nikah date in India. Each calendar button opens a prefilled Google Calendar event. Prayer-relative timings appear in the descriptions of all-day reminders. The Walima starts at 9:00 PM IST, with a one-hour editable slot in Google Calendar because the invitation gives only the start time.
+The wedding schedule is based on the [original invitation](https://aqsamahreen510syed-ui.github.io/AqsaFaizan/?v). Haldi & Manja takes place at Safia Sadan in Nacharam, Secunderabad. The countdown targets the start of the Nikah date in India. Each calendar button opens a prefilled Google Calendar event. Prayer-relative timings appear in the descriptions of all-day reminders. The Walima starts at 9:00 PM IST, with a one-hour editable slot in Google Calendar because the invitation gives only the start time.
 
 ## Deploy on GitHub Pages
 

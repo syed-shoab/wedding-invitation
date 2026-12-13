@@ -7,7 +7,7 @@ export function calendarDateTime(date) {
 export function eventCalendarDetails(event) {
   return {
     title: `${event.title} | ${couple}`,
-    location: `${event.venue}, ${event.city}`,
+    location: event.location,
     description: [event.time, event.note, `Directions: ${event.map}`].filter(Boolean).join('\n'),
   };
 }

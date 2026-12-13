@@ -55,7 +55,8 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .names span { display: block; }
 .names:focus { outline: none; }
 .names .name-join { margin: 2px 0; color: var(--berry); font-size: .48em; line-height: 1; }
-.names .groom-name { font-size: .57em; letter-spacing: -.025em; }
+.names .groom-name { font-size: min(.82em, 51px); letter-spacing: -.027em; text-wrap: balance; }
+.names .bride-name { font-size: .7em; }
 .hero-date { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 14px; color: #663047; font-size: 13px; font-weight: 800; }
 .hero-date svg { color: var(--berry); }
 .hero-place { margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 600; }

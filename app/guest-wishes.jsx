@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
-import { guestbookEndpoint as endpoint } from './wedding';
+import { bride, groom, guestbookEndpoint as endpoint } from './wedding';
 
 const draftKey = 'aqsa-faizan-wish-draft';
 
@@ -71,7 +71,7 @@ export function GuestWishes() {
       <div className="section-heading">
         <span className="clay-letter" aria-hidden="true"><Icon name="mail" size={32} /><b>♥</b></span>
         <h2 id="wishes-title">Love, in your words</h2>
-        <p>Leave a wish or a dua for Aqsa and Faizan.</p>
+        <p>Leave a wish or a dua for {groom.firstName} and {bride.firstName}.</p>
       </div>
       {!endpoint && <noscript><style>{'#wishes .wishes-form { display: none; }'}</style><p>Enable JavaScript to save a draft.</p></noscript>}
       <form className="wishes-form clay-paper" action={endpoint || undefined} method="post" onSubmit={submitWish}>
